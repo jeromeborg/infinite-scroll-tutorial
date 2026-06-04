@@ -2,6 +2,8 @@
 import Pagination from '@/components/Pagination.vue';
 import type { Post, PaginatedResponse } from '@/types/index';
 
+import { InfiniteScroll } from "@inertiajs/vue3";
+
 defineProps<{
     posts: PaginatedResponse<Post>;
 }>();
@@ -14,8 +16,9 @@ defineProps<{
         <main class="">
             <div class="py-4 pl-8 text-xl font-bold">Posts blog</div>
             <div class="py-4">
+                <InfiniteScroll data="posts">
                 <div
-                    v-for="post of posts.data"
+                    v-for="post in posts.data"
                     :key="post.id"
                     class="m-2 rounded border-1 p-4"
                 >
@@ -23,8 +26,9 @@ defineProps<{
                     <p>{{ post.body }}</p>
                     <p class="italic">{{ post.author.fullname }}</p>
                 </div>
+                </InfiniteScroll>
             </div>
-            <Pagination :resource="posts" class="mt-6" />
+        
         </main>
     </div>
 </template>

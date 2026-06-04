@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use Inertia\Inertia;
 
 
 class PostController extends Controller
@@ -11,6 +12,7 @@ class PostController extends Controller
     {
         $posts = Post::with('author')->paginate();
 
-        return inertia('posts/Index', ['posts' => $posts]);
+        return inertia('posts/Index', ['posts' => Inertia::scroll(fn () => $posts)]);
+
     }
 }
